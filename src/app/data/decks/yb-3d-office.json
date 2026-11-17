@@ -6,7 +6,7 @@
   "emoji": "🏢",
   "author": "Aimen Khalid",
   "theme": "cream",
-  "updatedAt": "2026-11-17T22:36:22.000Z",
+  "updatedAt": "2026-11-17T22:43:38.000Z",
   "slides": [
     {
       "type": "intro",
@@ -225,15 +225,6 @@
       "showDivider": true,
       "subheading": "Things would look much more defined if objects were modelled in Blender. The trade-offs:",
       "stepReveal": true
-    },
-    {
-      "type": "bullet",
-      "icon": "⏱️",
-      "text": "**Time.** Modelling takes longer, though Claude can write Blender scripts to build objects, and free model libraries already cover common things like chairs and desks"
-    },
-    {
-      "type": "bullet-sub",
-      "text": "Blender runs on a laptop, ideally one with a decent graphics card"
     },
     {
       "type": "bullet",

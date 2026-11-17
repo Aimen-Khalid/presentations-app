@@ -29,7 +29,8 @@ and `![alt](/emoji.gif)` for an inline image.
 
 ## Deploy
 
-The site is hosted on Netlify. `netlify.toml` tells it to run
+The site is hosted on Netlify (project `aimen-presentations`), linked to this
+repo: every push to `main` builds and publishes it. `netlify.toml` tells it to run
 `npm run build:static`, which writes the whole site to `out/` as plain files. The
 two dashboard routes that write into the repo are left out of that build, so the
 published dashboard saves to the browser and to a downloaded file instead.

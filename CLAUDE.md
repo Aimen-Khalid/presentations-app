@@ -44,7 +44,8 @@ types that suit it; do not invent facts, numbers or quotes to fill a slide.
 
 - `npm run dev` is the full app, including `src/app/api/dashboard/*`, which only
   answers outside production and writes decks into this repo.
-- `npm run build:static` is the build Netlify runs (see `netlify.toml`). It parks `src/app/api` as
+- Netlify project `aimen-presentations` is linked to this repo: pushing to
+  `main` deploys. `npm run build:static` is the build it runs (see `netlify.toml`). It parks `src/app/api` as
   `src/app/_api` during the build and puts it back; if a build is killed midway,
   running it again restores the folder.
 - `netlify/edge-functions/gate.ts` is the password gate in front of the whole

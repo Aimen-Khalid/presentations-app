@@ -6,7 +6,7 @@
   "emoji": "🏢",
   "author": "Aimen Khalid",
   "theme": "cream",
-  "updatedAt": "2026-11-17T23:02:17.000Z",
+  "updatedAt": "2026-11-17T23:19:23.000Z",
   "slides": [
     {
       "type": "intro",
@@ -419,8 +419,7 @@
           "name": "A service",
           "description": "Clients come to us",
           "points": [
-            "Our team visits their place, takes the photos the right way, builds the walkthrough with our tool and hands it over",
-            "This fits Arbisoft well as a services company"
+            "Our team visits their place, takes the photos the right way, builds the walkthrough with our tool and hands it over"
           ]
         }
       ]

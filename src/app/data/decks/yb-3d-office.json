@@ -6,7 +6,7 @@
   "emoji": "🏢",
   "author": "Aimen Khalid",
   "theme": "cream",
-  "updatedAt": "2026-11-17T22:32:47.000Z",
+  "updatedAt": "2026-11-17T22:36:22.000Z",
   "slides": [
     {
       "type": "intro",
@@ -238,12 +238,12 @@
     {
       "type": "bullet",
       "icon": "📦",
-      "text": "**Size.** An optimised chair or desk is often tens to a few hundred KB, and the same few models are reused hundreds of times across the office, so each loads only once. Rooms can also load only when you walk near them"
+      "text": "**Size.** Blender models add to the file size, but less than it sounds: an optimised chair or desk is often tens to a few hundred KB, and the same few models are reused hundreds of times across the office, so each one loads only once. Rooms can also load only when you walk near them"
     },
     {
       "type": "bullet",
       "icon": "🗜️",
-      "text": "**Compression.** Tools like glTF-Transform usually shrink models a lot with little visible loss; textures are most of the size"
+      "text": "**Compression.** There are ways to shrink Blender/GLB files, like glTF-Transform, which usually cuts them down a lot with little visible loss. We'll have to see how much ours compress and what it does to quality; textures are most of the size"
     },
     {
       "type": "bullet",
@@ -258,7 +258,7 @@
     {
       "type": "bullet",
       "icon": "🔗",
-      "text": "Staying in the browser keeps the one-click link and lets it embed in other sites like dibs. A downloadable app would lose that"
+      "text": "Staying in the browser keeps the one-click link, and lets it embed in other sites like dibs"
     },
     {
       "type": "highlight",
@@ -306,6 +306,11 @@
       "type": "bullet",
       "icon": "📱",
       "text": "Measuring apps on a phone, like **Polycam** and **magicplan**. Polycam and **Scaniverse** can also make photo-real 3D scans from phone video"
+    },
+    {
+      "type": "highlight",
+      "icon": "🕒",
+      "text": "I haven't been able to try the tools suggested in your post's thread yet: time has been tight with client work, and I don't have a laptop I can install them on."
     },
     {
       "type": "chapter-header",

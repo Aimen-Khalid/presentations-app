@@ -6,7 +6,7 @@
   "emoji": "🏢",
   "author": "Aimen Khalid",
   "theme": "cream",
-  "updatedAt": "2026-11-17T23:21:39.000Z",
+  "updatedAt": "2026-11-17T23:25:39.000Z",
   "slides": [
     {
       "type": "intro",
@@ -467,7 +467,7 @@
     {
       "type": "bullet",
       "icon": "💻",
-      "text": "My laptop is from Arbisoft, but I do client work on it and have to follow the client's guidelines about not running other tools on it, so I'll have to get a separate laptop from IT for this"
+      "text": "I can't run these tools on the laptop I use for client work, so I'll have to get a separate laptop from IT for this"
     },
     {
       "type": "section-header",

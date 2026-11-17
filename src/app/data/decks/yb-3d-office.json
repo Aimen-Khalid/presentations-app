@@ -6,7 +6,7 @@
   "emoji": "🏢",
   "author": "Aimen Khalid",
   "theme": "cream",
-  "updatedAt": "2026-11-17T22:43:38.000Z",
+  "updatedAt": "2026-11-17T23:02:17.000Z",
   "slides": [
     {
       "type": "intro",
@@ -254,7 +254,28 @@
     {
       "type": "highlight",
       "icon": "💡",
-      "text": "**A middle path:** keep the layout and walls in code like now, and use Blender only for detailed objects seen up close, and to bake lighting into the textures. {{The biggest realism gain for very little cost.}}"
+      "text": "**A middle path:** use each tool for what it's best at. {{The biggest realism gain for very little cost.}}"
+    },
+    {
+      "type": "card-grid",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "🧱",
+          "title": "Three.js code",
+          "desc": "Walls, floors, the layout and simple repeated things. Light and quick to change."
+        },
+        {
+          "icon": "🪑",
+          "title": "Blender",
+          "desc": "Furniture and fittings that need to be exact and clean, and baking realistic lighting into the textures."
+        },
+        {
+          "icon": "🌿",
+          "title": "Meshy or Tripo",
+          "desc": "Organic and one-off pieces like plants, the award and desk clutter, made from a prompt or a photo in minutes and kept low-poly."
+        }
+      ]
     },
     {
       "type": "chapter-header",

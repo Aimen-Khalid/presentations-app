@@ -6,7 +6,7 @@ import './pipeline.css';
 import './numbering.css';
 
 export const metadata = {
-  title: 'LabXchange · AI Team Presentations',
+  title: 'Aimen Khalid · Presentations',
 };
 
 // suppressHydrationWarning covers browser extensions that add attributes to <html>

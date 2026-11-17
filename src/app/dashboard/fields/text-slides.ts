@@ -15,7 +15,7 @@ export const TEXT_SLIDE_SPECS: Record<string, SlideSpec> = {
       { kind: 'text', key: 'subtitle', label: 'Subtitle', required: true },
       { kind: 'text', key: 'version', label: 'Version label', help: 'Optional, such as "v2".' },
     ],
-    defaults: { eyebrow: 'Topic · LabXchange', titleLine1: 'First line,', titleLine2: 'second line.', subtitle: 'What this deck is about.' },
+    defaults: { eyebrow: 'Topic', titleLine1: 'First line,', titleLine2: 'second line.', subtitle: 'What this deck is about.' },
   },
 
   ending: {

@@ -32,7 +32,7 @@ export default function HomePage() {
     <div className="picker-page">
       <div className="picker-wrap">
         <div className="picker-header">
-          <div className="picker-logo">LabXchange · AI Team</div>
+          <div className="picker-logo">Aimen Khalid</div>
           <h1 className="picker-title">Presentations</h1>
           <p className="picker-subtitle">Click any card to open. Press E in a deck to edit it.</p>
           <div className="picker-build-links">

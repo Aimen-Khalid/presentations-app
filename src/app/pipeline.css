@@ -1,0 +1,248 @@
+/* ─────────────────────────────────────────────────────────────
+   The horizontal pipeline diagram. Breaks out of the 900px
+   content column, because nine stages side by side need the
+   whole screen.
+   ───────────────────────────────────────────────────────────── */
+.pipeline-wrap {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 1.4rem;
+  padding: 0 1.25rem;
+}
+
+.pipeline-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+}
+.pipeline-scroll::-webkit-scrollbar { height: 6px; }
+.pipeline-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+/* Row 1 the return path, row 2 the stages, row 3 the prototype band. */
+.pipeline-grid {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-items: stretch;
+  row-gap: 10px;
+  min-width: min-content;
+}
+
+/* ─── Return path — the pipeline is not one-way ─── */
+.pipeline-back {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px dashed var(--navy-mid);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--navy-mid);
+  background: rgba(0, 62, 107, 0.04);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pipeline-back-arrow { font-size: 13px; line-height: 1; flex-shrink: 0; }
+
+body.theme-dark .pipeline-back {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Stage card ─── */
+.pipeline-stage {
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.5rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  animation: revealUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.pipeline-stage--entry {
+  border-style: dashed;
+  border-top-style: dashed;
+  border-top-color: var(--navy-mid);
+  background: transparent;
+}
+
+.pipeline-stage-name {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--navy);
+  letter-spacing: -0.1px;
+}
+.pipeline-stage-note {
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: auto;
+}
+
+/* The layer currently being filled in on the second pass. */
+.pipeline-stage--active {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  box-shadow: 0 6px 18px rgba(250, 172, 72, 0.2);
+}
+body.theme-dark .pipeline-stage--active {
+  background: rgba(250, 172, 72, 0.09);
+  border-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ─── Files a layer produces ─── */
+.pipeline-content {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: revealUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.pipeline-content li {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: var(--navy);
+  background: rgba(0, 62, 107, 0.07);
+  border-radius: 4px;
+  padding: 2px 5px;
+  overflow-wrap: anywhere;
+}
+.pipeline-content-note {
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  font-style: italic;
+}
+body.theme-dark .pipeline-content li {
+  color: var(--gold);
+  background: rgba(250, 172, 72, 0.12);
+}
+body.theme-dark .pipeline-content-note { color: rgba(255, 255, 255, 0.42); }
+
+/* ─── Entry options ─── */
+.pipeline-entry { display: flex; flex-wrap: wrap; gap: 4px; }
+.pipeline-entry-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 62, 107, 0.07);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.pipeline-entry-chip--tested {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+/* ─── Sub-items (the asset kinds) ─── */
+.pipeline-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pipeline-items li {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-body);
+  padding-left: 8px;
+  position: relative;
+}
+.pipeline-items li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ─── Connector ─── */
+.pipeline-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding-top: 0.5rem;
+}
+.pipeline-connector-arrow { font-size: 14px; color: var(--navy-mid); line-height: 1; }
+.pipeline-connector-loop { font-size: 10px; color: var(--gold-dark); line-height: 1; }
+
+/* ─── Prototype band ─── */
+/* Label sits at the left end, so the bar visibly begins at the stage where the
+   prototype first exists rather than floating in the middle of the span. */
+.pipeline-prototype {
+  background: rgba(0, 174, 239, 0.12);
+  border: 1.5px dashed var(--cyan);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 7px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Marks the origin point. */
+.pipeline-prototype::before {
+  content: '';
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* ─── Legend ─── */
+.pipeline-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 0.7rem;
+}
+.pipeline-legend span { color: var(--gold-dark); font-size: 13px; }
+
+/* ─── Dark theme ─── */
+body.theme-dark .pipeline-stage {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+  border-top-color: var(--gold);
+}
+body.theme-dark .pipeline-stage--entry {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.3);
+}
+body.theme-dark .pipeline-stage-name { color: rgba(255, 255, 255, 0.92); }
+body.theme-dark .pipeline-stage-note { color: rgba(255, 255, 255, 0.42); }
+body.theme-dark .pipeline-items li { color: rgba(255, 255, 255, 0.7); }
+body.theme-dark .pipeline-entry-chip {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+}
+body.theme-dark .pipeline-entry-chip--tested { background: var(--gold); color: var(--navy-dark); }
+body.theme-dark .pipeline-connector-arrow { color: rgba(255, 255, 255, 0.35); }
+body.theme-dark .pipeline-prototype {
+  background: rgba(0, 174, 239, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+}
+body.theme-dark .pipeline-legend { color: rgba(255, 255, 255, 0.45); }

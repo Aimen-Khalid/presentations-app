@@ -1,0 +1,583 @@
+{
+  "slug": "yb-3d-office",
+  "tag": "Arbisoft",
+  "title": "The Arbisoft 3D office: where it could go",
+  "description": "Progress on the walkable Arbisoft Lahore office, the directions it could take, and how we set it up.",
+  "emoji": "🏢",
+  "author": "Aimen Khalid",
+  "theme": "cream",
+  "updatedAt": "2026-11-17T22:22:13.000Z",
+  "slides": [
+    {
+      "type": "intro",
+      "eyebrow": "Arbisoft Lahore office · 3D walkthrough",
+      "titleLine1": "Where it is now,",
+      "titleLine2": "and where it could go.",
+      "subtitle": "Aimen Khalid · 19 November 2026"
+    },
+    {
+      "type": "section-header",
+      "tag": "Thank you",
+      "heading": "Since your post",
+      "showDivider": true,
+      "subheading": "Thank you for the encouragement and for the post, it really means a lot."
+    },
+    {
+      "type": "card-grid",
+      "columns": 3,
+      "cards": [
+        {
+          "icon": "🌐",
+          "title": "4,500+",
+          "desc": "visits to the site so far"
+        },
+        {
+          "icon": "👥",
+          "title": "~600",
+          "desc": "new LinkedIn followers after your post"
+        },
+        {
+          "icon": "📈",
+          "title": "16k",
+          "desc": "LinkedIn followers now"
+        }
+      ]
+    },
+    {
+      "type": "demo",
+      "text": "The live walkthrough",
+      "href": "https://aimenkhalid.netlify.app/arbisoft-office"
+    },
+    {
+      "type": "section-header",
+      "tag": "Your view",
+      "heading": "You mentioned it has real potential as a product",
+      "showDivider": true
+    },
+    {
+      "type": "question",
+      "text": "What kind of product do you see, and who would it be for?"
+    },
+    {
+      "type": "chapter-header",
+      "label": "Part 1",
+      "heading": "Photorealism"
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "The sky",
+      "showDivider": true,
+      "subheading": "Real 360° sky panoramas instead of a flat colour"
+    },
+    {
+      "type": "image-row",
+      "maxWidth": 900,
+      "images": [
+        {
+          "src": "/yb-3d-office/road-before.jpg",
+          "alt": "The road outside the office before",
+          "caption": "Before"
+        },
+        {
+          "src": "/yb-3d-office/road-after.jpg",
+          "alt": "The road outside the office after",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Golden hour",
+      "showDivider": true,
+      "subheading": "The same car park, in evening light"
+    },
+    {
+      "type": "image-row",
+      "maxWidth": 900,
+      "images": [
+        {
+          "src": "/yb-3d-office/carpark-golden-before.jpg",
+          "alt": "The car park before",
+          "caption": "Before"
+        },
+        {
+          "src": "/yb-3d-office/carpark-golden-after.jpg",
+          "alt": "The car park after",
+          "caption": "After · golden hour"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Wood",
+      "showDivider": true,
+      "subheading": "Photo-scanned wood on the floors and furniture"
+    },
+    {
+      "type": "image-row",
+      "maxWidth": 900,
+      "images": [
+        {
+          "src": "/yb-3d-office/ceo-floor-before.jpg",
+          "alt": "CEO office floor before",
+          "caption": "Before"
+        },
+        {
+          "src": "/yb-3d-office/ceo-floor-after.jpg",
+          "alt": "CEO office floor after",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Wall panels",
+      "showDivider": true,
+      "subheading": "The stair hall's wooden walls"
+    },
+    {
+      "type": "image-row",
+      "maxWidth": 900,
+      "images": [
+        {
+          "src": "/yb-3d-office/stair-wall-before.jpg",
+          "alt": "Stair hall wall panels before",
+          "caption": "Before"
+        },
+        {
+          "src": "/yb-3d-office/stair-wall-after.jpg",
+          "alt": "Stair hall wall panels after",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Leaves",
+      "showDivider": true,
+      "subheading": "Real leaf textures on the plants"
+    },
+    {
+      "type": "image-row",
+      "maxWidth": 900,
+      "images": [
+        {
+          "src": "/yb-3d-office/stair-planters-before.jpg",
+          "alt": "Stair hall planters before",
+          "caption": "Before"
+        },
+        {
+          "src": "/yb-3d-office/stair-planters-after.jpg",
+          "alt": "Stair hall planters after",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "How",
+      "heading": "Real photos, everything else in code",
+      "showDivider": true
+    },
+    {
+      "type": "bullet",
+      "icon": "📷",
+      "text": "Free (CC0) photo-scanned textures from **Poly Haven** and **ambientCG**: real photos of wood, marble, carpet, brick and leaves, made to tile seamlessly"
+    },
+    {
+      "type": "bullet-sub",
+      "text": "We can take such photos ourselves too: surfaces shot straight on, in flat, even light"
+    },
+    {
+      "type": "bullet",
+      "icon": "🌤️",
+      "text": "Real 360° sky panoramas"
+    },
+    {
+      "type": "bullet",
+      "icon": "🧱",
+      "text": "Everything else is built in code with three.js. There is no 3D model file in it"
+    },
+    {
+      "type": "highlight",
+      "icon": "⚡",
+      "text": "That's why the site opens at about {{3.5 MB}} and is under {{10 MB}} in total"
+    },
+    {
+      "type": "section-header",
+      "tag": "Next step",
+      "heading": "Going further with Blender",
+      "showDivider": true,
+      "subheading": "Things would look much more defined if objects were modelled in Blender. The trade-offs:",
+      "stepReveal": true
+    },
+    {
+      "type": "bullet",
+      "icon": "⏱️",
+      "text": "**Time.** Modelling takes longer, though Claude can write Blender scripts to build objects, and free model libraries already cover common things like chairs and desks"
+    },
+    {
+      "type": "bullet-sub",
+      "text": "Blender runs on a laptop, ideally one with a decent graphics card"
+    },
+    {
+      "type": "bullet",
+      "icon": "📦",
+      "text": "**Size.** An optimised chair or desk is often tens to a few hundred KB, and the same few models are reused hundreds of times across the office, so each loads only once. Rooms can also load only when you walk near them"
+    },
+    {
+      "type": "bullet",
+      "icon": "🗜️",
+      "text": "**Compression.** Tools like glTF-Transform usually shrink models a lot with little visible loss; textures are most of the size"
+    },
+    {
+      "type": "bullet",
+      "icon": "📱",
+      "text": "**Browser and phones.** To keep running in the browser we need to keep size in check, and phones need even more care"
+    },
+    {
+      "type": "bullet",
+      "icon": "🐢",
+      "text": "**Lag.** A big file mostly makes the site slower to open. Lag comes from how heavy the scene is for the graphics chip. Detailed scenes still run in the browser: Sketchfab and Matterport tours do"
+    },
+    {
+      "type": "bullet",
+      "icon": "🔗",
+      "text": "Staying in the browser keeps the one-click link and lets it embed in other sites like dibs. A downloadable app would lose that"
+    },
+    {
+      "type": "highlight",
+      "icon": "💡",
+      "text": "**A middle path:** keep the layout and walls in code like now, and use Blender only for detailed objects seen up close, and to bake lighting into the textures. {{The biggest realism gain for very little cost.}}"
+    },
+    {
+      "type": "chapter-header",
+      "label": "Part 2",
+      "heading": "Architectural accuracy"
+    },
+    {
+      "type": "section-header",
+      "tag": "Accuracy",
+      "heading": "What the dibs maps give us",
+      "showDivider": true
+    },
+    {
+      "type": "bullet",
+      "icon": "🗺️",
+      "text": "So far, the dibs maps have been one of my main sources"
+    },
+    {
+      "type": "bullet",
+      "icon": "📐",
+      "text": "They show the shape of the rooms, where they are, and where the chairs go"
+    },
+    {
+      "type": "bullet",
+      "icon": "❓",
+      "text": "They have no measurements, so sizes and spacing are guessed from photos, and that isn't accurate"
+    },
+    {
+      "type": "section-header",
+      "tag": "Accuracy",
+      "heading": "What would help",
+      "showDivider": true
+    },
+    {
+      "type": "bullet",
+      "icon": "🏛️",
+      "text": "The building's **architectural maps** would make a huge difference"
+    },
+    {
+      "type": "bullet",
+      "icon": "📱",
+      "text": "Measuring apps on a phone, like **Polycam** and **magicplan**. Polycam and **Scaniverse** can also make photo-real 3D scans from phone video"
+    },
+    {
+      "type": "chapter-header",
+      "label": "Part 3",
+      "heading": "Where do we take it?"
+    },
+    {
+      "type": "section-header",
+      "tag": "Direction 1",
+      "heading": "Make the Arbisoft walkthrough perfect first",
+      "showDivider": true,
+      "subheading": "As Paul said"
+    },
+    {
+      "type": "question",
+      "text": "Do we have architectural maps of the Arbisoft building?"
+    },
+    {
+      "type": "section-header",
+      "tag": "Direction 1",
+      "heading": "A pilot room",
+      "showDivider": true,
+      "subheading": "One room, as photorealistic and architecturally accurate as we can get it",
+      "stepReveal": true
+    },
+    {
+      "type": "numbered-step",
+      "number": 1,
+      "icon": "🗺️",
+      "text": "Use the architectural maps for it"
+    },
+    {
+      "type": "numbered-step",
+      "number": 2,
+      "icon": "📏",
+      "text": "Use measuring apps for it"
+    },
+    {
+      "type": "numbered-step",
+      "number": 3,
+      "icon": "🔁",
+      "text": "Set up a proper pipeline. Up till now it's been ad hoc: clear steps, what each step takes in and hands on, and review points in between"
+    },
+    {
+      "type": "numbered-step",
+      "number": 4,
+      "icon": "🧪",
+      "text": "Rebuild the room from scratch, trying different approaches and models, for example **Fable 5.2**, to see if the quality improves"
+    },
+    {
+      "type": "highlight",
+      "icon": "💳",
+      "text": "Fable 5.2 costs more, and so far I've built all of this on my own Claude plan, so a company-provided plan would help here"
+    },
+    {
+      "type": "section-header",
+      "tag": "Direction 1",
+      "heading": "And after the pilot?",
+      "showDivider": true
+    },
+    {
+      "type": "question",
+      "text": "Do we want to model the 2nd and 3rd buildings too?"
+    },
+    {
+      "type": "answer",
+      "icon": "🏢",
+      "text": "Part of the second building is already in. If yes, we should do it after the pilot room and the pipeline are in place."
+    },
+    {
+      "type": "section-header",
+      "tag": "Direction 2",
+      "heading": "Turn it into a product",
+      "showDivider": true,
+      "subheading": "Two ways it could work"
+    },
+    {
+      "type": "strategies-reveal",
+      "strategies": [
+        {
+          "icon": "🧰",
+          "name": "A tool people use themselves",
+          "description": "People build their own walkthrough",
+          "points": [
+            "It depends heavily on photos, and taking them the right way matters a lot",
+            "The hard part is getting the layout right from photos: which wall is where, and where each thing goes",
+            "I started a step where a room is first drawn as a labelled 2D plan, with a code for every photo, and checked before it's built in 3D (done so far for the HR room and the cafeteria)",
+            "A proper pipeline with review gates, and clear guidelines for taking the photos, would make it repeatable for anyone",
+            "So this path depends on how far we can generalize it"
+          ]
+        },
+        {
+          "icon": "🤝",
+          "name": "A service",
+          "description": "Clients come to us",
+          "points": [
+            "Our team visits their place, takes the photos the right way, builds the walkthrough with our tool and hands it over",
+            "This fits Arbisoft well as a services company"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter-header",
+      "label": "Part 4",
+      "heading": "Working together"
+    },
+    {
+      "type": "section-header",
+      "tag": "Working together",
+      "heading": "The partnership",
+      "showDivider": true
+    },
+    {
+      "type": "question",
+      "text": "Where do you see Arbisoft, Paul and me in this?"
+    },
+    {
+      "type": "question-sub",
+      "text": "What would the partnership be, and what would my share be?"
+    },
+    {
+      "type": "section-header",
+      "tag": "Working together",
+      "heading": "Time and setup",
+      "showDivider": true
+    },
+    {
+      "type": "bullet",
+      "icon": "🗓️",
+      "text": "So far I've built this mostly on weekends"
+    },
+    {
+      "type": "bullet",
+      "icon": "⏳",
+      "text": "The direction we're heading in needs more time than that. I'd love to do it, and I'm really looking forward to it"
+    },
+    {
+      "type": "bullet",
+      "icon": "⚖️",
+      "text": "I need to manage it alongside my LabXchange work, where Spark is critical, and decide how many hours a week go into this"
+    },
+    {
+      "type": "bullet",
+      "icon": "💻",
+      "text": "I can't run these tools on my client machine, so I'll get a separate laptop from IT for this"
+    },
+    {
+      "type": "section-header",
+      "tag": "Later",
+      "heading": "Where else this could go",
+      "showDivider": true,
+      "subheading": "Not a now thing. For each, the first question is who has the problem and would pay for it."
+    },
+    {
+      "type": "card-grid",
+      "columns": 2,
+      "cards": [
+        {
+          "icon": "🛍️",
+          "title": "Malls",
+          "desc": "Big malls are hard to find your way around, and brands want to see a shop before renting it. For mall management, shoppers and retail brands."
+        },
+        {
+          "icon": "🎓",
+          "title": "Schools and universities",
+          "desc": "Students and parents from other cities or abroad can't visit before applying, and new students get lost. For admissions and marketing offices."
+        },
+        {
+          "icon": "🛋️",
+          "title": "Interior design",
+          "desc": "Taking the maps and imagining what could be built there. Clients can't picture a design from 2D drawings. For designers, architects and builders. Not a new idea, people already do this."
+        },
+        {
+          "icon": "🏢",
+          "title": "Offices",
+          "desc": "New hires and remote staff don't know the office, candidates want to see it, and people need to find a desk or a colleague. For HR, recruiters and workplace teams."
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Later",
+      "heading": "More possibilities",
+      "showDivider": true
+    },
+    {
+      "type": "card-grid",
+      "columns": 4,
+      "cards": [
+        {
+          "icon": "🏠",
+          "title": "Real estate",
+          "desc": "Buyers, especially overseas, can't visit homes still being built. For developers and agents."
+        },
+        {
+          "icon": "💒",
+          "title": "Wedding halls and venues",
+          "desc": "Families visit several venues to see the space and layout. For venue and hotel owners."
+        },
+        {
+          "icon": "🪑",
+          "title": "Coworking spaces",
+          "desc": "People want to see the space and pick a desk before paying. Very close to what dibs does."
+        },
+        {
+          "icon": "🏥",
+          "title": "Hospitals",
+          "desc": "Patients and visitors get lost; new staff take time to learn the building."
+        },
+        {
+          "icon": "🏭",
+          "title": "Factories and warehouses",
+          "desc": "Safety training without stopping work; clients see the facility without flying in."
+        },
+        {
+          "icon": "🏛️",
+          "title": "Museums and heritage sites",
+          "desc": "Visits for people who can't travel, and less crowding at fragile places."
+        },
+        {
+          "icon": "🎪",
+          "title": "Expos and exhibitions",
+          "desc": "Exhibitors pick booths from flat maps; visitors can't plan their route."
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Later",
+      "heading": "Options that need extra devices",
+      "showDivider": true,
+      "subheading": "A few things we could try later, if needed"
+    },
+    {
+      "type": "card-grid",
+      "columns": 2,
+      "cards": [
+        {
+          "icon": "📐",
+          "title": "Exact room sizes",
+          "desc": "A depth-sensing scan measures a room in minutes, so sizes and spacing match the real office. Needs an iPhone Pro or iPad Pro with LiDAR."
+        },
+        {
+          "icon": "🌅",
+          "title": "Real skies and full-room references",
+          "desc": "One 360° shot captures the whole sky or a whole room: our own sky panoramas, and a complete reference to model from. Needs a 360° camera, like an Insta360."
+        },
+        {
+          "icon": "🧭",
+          "title": "Photo-real scanned tours",
+          "desc": "Matterport turns a capture into a measured, photo-real walkthrough we can use as a reference. Works best with a 360° camera; its phone app works with lower quality."
+        },
+        {
+          "icon": "🥽",
+          "title": "VR",
+          "desc": "Walking through the office in VR feels like being there, a strong demo for clients and visitors. Needs a VR headset like a Meta Quest; it opens the same link."
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "One more thing",
+      "heading": "AI Tinkerers Lahore",
+      "showDivider": true
+    },
+    {
+      "type": "question",
+      "text": "Shehzad bhai suggested I demo this at AI Tinkerers Lahore in December. Do you have any concerns about me presenting it there?"
+    },
+    {
+      "type": "ending",
+      "eyebrow": "Thank you",
+      "title": "Let's make it real.",
+      "subtitle": "aimenkhalid.netlify.app/arbisoft-office",
+      "chips": [
+        "Photorealism",
+        "Accuracy",
+        "A pilot room",
+        "Product or service",
+        "Working together"
+      ]
+    }
+  ]
+}

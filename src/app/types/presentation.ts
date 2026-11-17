@@ -135,6 +135,8 @@ export interface Presentation {
   emoji: string;
   author: string;
   theme?: 'cream' | 'dark';
+  /** When the deck was last saved, as an ISO date. Newest decks list first. */
+  updatedAt?: string;
   slides: Slide[];
 }
 

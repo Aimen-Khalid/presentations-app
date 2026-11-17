@@ -78,7 +78,7 @@ export const MEDIA_SLIDE_SPECS: Record<string, SlideSpec> = {
       { kind: 'toggle', key: 'zoomable', label: 'Let the audience zoom in' },
       DIRECTION_FIELD,
     ],
-    defaults: { images: [], left: 0, right: 1 },
+    defaults: { images: [{ src: '', label: 'Before', alt: '' }, { src: '', label: 'After', alt: '' }], left: 0, right: 1 },
   },
 
   'interleaved-parts': {

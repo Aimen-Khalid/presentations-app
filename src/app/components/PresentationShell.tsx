@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { Component, Fragment, useState, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { DockSpec, Presentation } from '../types/presentation';
 import { computeSlideStarts, totalSteps, computeNextStep } from '../types/presentation';
@@ -9,6 +9,8 @@ import DockRail from './DockRail';
 import FilePicker from './FilePicker';
 import { useDockedFiles } from '../hooks/useDockedFiles';
 import { copyText } from '../utils/copyText';
+import { specFor } from '../dashboard/fields';
+import { assetUrl } from '../utils/assetUrl';
 
 interface Props {
   presentation: Presentation;
@@ -17,18 +19,46 @@ interface Props {
    * being edited; a real deck leaves it alone and starts at the beginning.
    */
   startStep?: number;
+  /** Developer mode. When set, every element is shown and can be picked and moved. */
+  editing?: ShellEditing;
+  /** Stable keys for the slides while editing, so inserting one does not remount the rest. */
+  slideKeys?: string[];
+  /** Shows the developer-mode button and the E shortcut. */
+  onToggleEdit?: () => void;
+}
+
+export interface ShellEditing {
+  selected: number | null;
+  onSelect: (i: number) => void;
+  /** Ask to add an element so it lands at this position. */
+  onInsert: (at: number) => void;
+  onMove: (from: number, to: number) => void;
+  onDuplicate: (i: number) => void;
+  onRemove: (i: number) => void;
+  /** Where the next added element will go, to mark it on the page. */
+  insertAt?: number | null;
+}
+
+const TYPING_TARGETS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
+function isTyping(e: KeyboardEvent): boolean {
+  const t = e.target as HTMLElement | null;
+  return !!t && (TYPING_TARGETS.has(t.tagName) || t.isContentEditable);
 }
 
 // Remembered across reloads so a numbering session survives a hot reload, but
 // never on by default: a browser that has never toggled it starts off.
 const NUMBERING_KEY = 'presentation:numbering';
 
-export default function PresentationShell({ presentation, startStep = 0 }: Props) {
+export default function PresentationShell({ presentation, startStep = 0, editing, slideKeys, onToggleEdit }: Props) {
   const { slides } = presentation;
   const slideStarts = computeSlideStarts(slides);
   const TOTAL = totalSteps(slides);
 
   const [step, setStep] = useState(startStep);
+  // Developer mode shows the whole deck at once, whatever has been clicked so far.
+  const viewStep = editing ? Math.max(0, TOTAL - 1) : step;
+  const toggleEditRef = useRef(onToggleEdit);
+  toggleEditRef.current = onToggleEdit;
 
   // Deep links. The URL carries the step as #s<n>, so a link can point at one
   // specific claim rather than at the top of a 280-step deck.
@@ -119,6 +149,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
     setZoomIndex(i => (i === null || gallery.length === 0 ? i : (i + delta + gallery.length) % gallery.length));
 
   const advance = (e: React.MouseEvent) => {
+    if (editing) return;
     const img = (e.target as HTMLElement)?.closest?.('.slide-image') as HTMLImageElement | null;
     if (img) {
       const attr = img.getAttribute('src') ?? '';
@@ -186,6 +217,12 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Typing in a form (developer mode, the dashboard) must not drive the deck.
+      if (isTyping(e)) return;
+      if ((e.key === 'e' || e.key === 'E') && !e.metaKey && !e.ctrlKey && toggleEditRef.current) {
+        toggleEditRef.current();
+        return;
+      }
       if (e.key === 'Escape') setMenuOpen(false);
       else if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) setMenuOpen(o => !o);
       else if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) setNumbering(v => !v);
@@ -195,6 +232,8 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
   }, []);
 
   const [darkMode, setDarkMode] = useState(presentation.theme === 'dark');
+  // Follow the deck's theme when it changes, which developer mode can do.
+  useEffect(() => { setDarkMode(presentation.theme === 'dark'); }, [presentation.theme]);
 
   useEffect(() => {
     if (darkMode) {
@@ -204,7 +243,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
   }, [darkMode]);
 
   useEffect(() => {
-    if (skipScrollRef.current) {
+    if (skipScrollRef.current || editing) {
       skipScrollRef.current = false;
       return;
     }
@@ -216,7 +255,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
     });
   }, [step]);
 
-  const progress = Math.round((step / (TOTAL - 1)) * 100);
+  const progress = Math.round((viewStep / Math.max(1, TOTAL - 1)) * 100);
 
   // Every section start, so the progress bar can be dragged to jump straight to
   // one. Snapping to these means you always land on a section boundary rather
@@ -315,7 +354,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
   // The slides propose which files should be on screen; the picker can override.
   // Reaching a section that docks or clears files resets to that section's choice,
   // so a manual override never silently outlives the section it was made in.
-  const { library, byName, autoVisible } = useDockedFiles(slides, slideStarts, step);
+  const { library, byName, autoVisible } = useDockedFiles(slides, slideStarts, viewStep);
   const [visible, setVisible] = useState<string[]>([]);
   const autoKey = autoVisible.join('|');
   useEffect(() => { setVisible(autoVisible); }, [autoKey]);
@@ -340,6 +379,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
     docks.left ? 'presentation--dock-left' : '',
     docks.right ? 'presentation--dock-right' : '',
     numbering ? 'presentation--numbering' : '',
+    editing ? 'presentation--editing' : '',
   ].filter(Boolean).join(' ');
 
   return (
@@ -358,6 +398,18 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
       {/* Icon-only until hovered or focused, so they sit out of the way of the
           slide behind them. The label is always in the DOM for screen readers. */}
       <div className="corner-controls">
+        {onToggleEdit && (
+          <button
+            className={`corner-btn${editing ? ' corner-btn--open' : ''}`}
+            onClick={e => { e.stopPropagation(); onToggleEdit(); }}
+            aria-pressed={!!editing}
+            aria-label={editing ? 'Leave developer mode' : 'Open developer mode to edit this deck'}
+            title="Add, edit and rearrange elements (press E)"
+          >
+            <span className="corner-icon" aria-hidden="true">✎</span>
+            <span className="corner-label">{editing ? 'Editing' : 'Edit'}</span>
+          </button>
+        )}
         <button
           className="corner-btn"
           onClick={e => { e.stopPropagation(); setMenuOpen(o => !o); }}
@@ -483,7 +535,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
           )}
 
           <figure className="lightbox-figure" onClick={e => e.stopPropagation()}>
-            <img className="lightbox-image" src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${zoomed.src}`} alt={zoomed.alt} />
+            <img className="lightbox-image" src={assetUrl(zoomed.src)} alt={zoomed.alt} />
             {(zoomed.caption || gallery.length > 1) && (
               <figcaption className="lightbox-caption">
                 {zoomed.caption && <span>{zoomed.caption}</span>}
@@ -515,7 +567,7 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
                   aria-current={i === zoomIndex}
                   ref={i === zoomIndex ? (el => el?.scrollIntoView({ block: 'nearest', inline: 'center' })) : undefined}
                 >
-                  <img src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${g.src}`} alt="" loading="lazy" />
+                  <img src={assetUrl(g.src)} alt="" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -524,20 +576,41 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
       )}
 
       <div className="content-wrap">
+        {editing && slides.length === 0 && (
+          <div className="edit-empty">
+            <p>This deck has no elements yet.</p>
+            <button type="button" className="edit-empty-add" onClick={e => { e.stopPropagation(); editing.onInsert(0); }}>
+              + Add the first element
+            </button>
+          </div>
+        )}
         {slides.map((slide, i) => {
           const slideStart = slideStarts[i];
-          if (step < slideStart) return null;
+          if (viewStep < slideStart) return null;
+          const selected = editing?.selected === i;
           return (
-            // Wrapped whether or not numbering is on. The wrapper is
-            // display:contents while off, so it costs the normal deck nothing,
-            // and leaving it mounted means toggling the mode does not remount
-            // every slide and replay all the reveal animations.
+            <Fragment key={slideKeys?.[i] ?? i}>
+            {editing && <InsertBar at={i} editing={editing} />}
+            {/* Wrapped whether or not numbering is on. The wrapper is
+                display:contents while off, so it costs the normal deck nothing,
+                and leaving it mounted means toggling the mode does not remount
+                every slide and replay all the reveal animations. */}
             <div
-              key={i}
-              className="slide-number-wrap"
+              className={`slide-number-wrap${editing ? ' slide-edit' : ''}${selected ? ' slide-edit--selected' : ''}`}
               data-slide-index={i}
               style={{ '--slide-n': `"${i}"` } as React.CSSProperties}
+              onClick={editing ? (e => { e.stopPropagation(); editing.onSelect(i); }) : undefined}
             >
+              {editing && (
+                <div className="slide-edit-bar" onClick={e => e.stopPropagation()}>
+                  <span className="slide-edit-name">{specFor(slide.type)?.label ?? slide.type}</span>
+                  <button type="button" title="Edit this element" onClick={() => editing.onSelect(i)}>✎</button>
+                  <button type="button" title="Move up" disabled={i === 0} onClick={() => editing.onMove(i, i - 1)}>↑</button>
+                  <button type="button" title="Move down" disabled={i === slides.length - 1} onClick={() => editing.onMove(i, i + 1)}>↓</button>
+                  <button type="button" title="Duplicate" onClick={() => editing.onDuplicate(i)}>⧉</button>
+                  <button type="button" title="Delete" className="slide-edit-delete" onClick={() => editing.onRemove(i)}>✕</button>
+                </div>
+              )}
               <button
                 className="slide-number"
                 onClick={e => { e.stopPropagation(); copyText(String(i)); }}
@@ -547,11 +620,47 @@ export default function PresentationShell({ presentation, startStep = 0 }: Props
               >
                 {i}
               </button>
-              <SlideRenderer slide={slide} slideStart={slideStart} step={step} />
+              <SlideBoundary slide={slide} editing={!!editing}>
+                <SlideRenderer slide={slide} slideStart={slideStart} step={viewStep} />
+              </SlideBoundary>
             </div>
+            {editing && i === slides.length - 1 && <InsertBar at={i + 1} editing={editing} />}
+            </Fragment>
           );
         })}
       </div>
     </div>
   );
+}
+
+/** The + between two elements in developer mode. */
+function InsertBar({ at, editing }: { at: number; editing: ShellEditing }) {
+  const active = editing.insertAt === at;
+  return (
+    <div className={`edit-insert${active ? ' edit-insert--active' : ''}`} onClick={e => e.stopPropagation()}>
+      <button type="button" onClick={() => editing.onInsert(at)} title="Add an element here">
+        <span aria-hidden="true">+</span>
+        <span className="edit-insert-label">{active ? 'New element goes here' : 'Add here'}</span>
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Keeps one broken element from blanking the whole deck. Mostly matters in
+ * developer mode, where an element can be half filled in; the deck itself shows
+ * nothing for it rather than crashing.
+ */
+class SlideBoundary extends Component<{ slide: unknown; editing: boolean; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidUpdate(prev: { slide: unknown }) {
+    if (prev.slide !== this.props.slide && this.state.failed) this.setState({ failed: false });
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return this.props.editing
+      ? <div className="slide-broken">This element is missing something it needs to show. Fill in its fields in the panel.</div>
+      : null;
+  }
 }

@@ -11,6 +11,7 @@ import SlideForm from './SlideForm';
 import PreviewPane from './PreviewPane';
 import { specFor } from './fields';
 import { useImageList } from './useImageList';
+import { saveDeck } from '../editor/saveDeck';
 import {
   toEditorDeck, fromEditorDeck, downloadDeck, parseDeckFile,
   type EditorDeck, type EditorSlide,
@@ -24,7 +25,7 @@ const AUTOSAVE_MS = 700;
 function blankDeck(): EditorDeck {
   return {
     slug: 'untitled-deck',
-    tag: 'LabXchange · AI Team',
+    tag: '',
     title: 'Untitled deck',
     description: '',
     emoji: '📊',
@@ -67,10 +68,8 @@ export default function DashboardShell() {
         refreshDrafts();
       }
     })();
-    fetch('/api/dashboard/save')
-      .then(r => (r.ok ? r.json() : { canWrite: false }))
-      .then(d => { if (live) setCanWrite(!!d.canWrite); })
-      .catch(() => { /* Deployed. The save-to-repo button stays hidden. */ });
+    // Saving works everywhere now: locally it writes the file, deployed it commits to GitHub.
+    setCanWrite(true);
     return () => { live = false; };
   }, [refreshDrafts]);
 
@@ -168,19 +167,15 @@ export default function DashboardShell() {
 
   const saveToRepo = async () => {
     if (slugProblem) return setNotice({ kind: 'error', message: slugProblem });
-    setNotice({ kind: 'info', message: 'Writing into the repo…' });
-    try {
-      const res = await fetch('/api/dashboard/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ deck: fromEditorDeck(deck) }),
-      });
-      const data = await res.json();
-      if (!res.ok) return setNotice({ kind: 'error', message: data.error ?? 'That did not save.' });
-      setNotice({ kind: 'ok', message: `Written to ${data.file} and live at /${deck.slug}.` });
-    } catch {
-      setNotice({ kind: 'error', message: 'Could not reach the dev server to save.' });
-    }
+    setNotice({ kind: 'info', message: 'Saving…' });
+    const result = await saveDeck(fromEditorDeck(deck));
+    if (!result.ok) return setNotice({ kind: 'error', message: result.error });
+    setNotice({
+      kind: 'ok',
+      message: process.env.NODE_ENV === 'development'
+        ? `Saved, and live at /${deck.slug}.`
+        : `Saved to GitHub. It will be live at /${deck.slug} in about a minute.`,
+    });
   };
 
   return (

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { renderText } from '../utils/renderText';
+import { assetUrl } from '../utils/assetUrl';
 
 export interface CompareImage { src: string; alt: string; label: string }
 
@@ -62,7 +63,6 @@ export default function ImageCompare({ images, left = 0, right = 1, caption, zoo
   const [dragging, setDragging] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
-  const prefix = process.env.NEXT_PUBLIC_ASSET_PREFIX ?? '';
 
   const a = images[leftIdx] ?? images[0];
   const b = images[rightIdx] ?? images[images.length - 1];
@@ -254,7 +254,7 @@ export default function ImageCompare({ images, left = 0, right = 1, caption, zoo
       <span className="compare-pick-side">{side}</span>
       {images.map((im, i) => (
         <button
-          key={im.src}
+          key={`${i}-${im.src}`}
           type="button"
           className={`compare-chip${i === current ? ' compare-chip--on' : ''}`}
           aria-pressed={i === current}
@@ -279,13 +279,13 @@ export default function ImageCompare({ images, left = 0, right = 1, caption, zoo
       >
         {/* One copy in normal flow, invisible, purely to give the box its
             height — every real layer is absolutely positioned on top of it. */}
-        <img src={`${prefix}${images[0].src}`} alt="" className="compare-spacer" aria-hidden="true" />
+        <img src={assetUrl(images[0].src)} alt="" className="compare-spacer" aria-hidden="true" />
 
         {/* Every version stays mounted so switching sides is instant. */}
         {images.map((im, i) => (
           <img
-            key={`base-${im.src}`}
-            src={`${prefix}${im.src}`}
+            key={`base-${i}-${im.src}`}
+            src={assetUrl(im.src)}
             alt={i === leftIdx ? im.alt : ''}
             aria-hidden={i === leftIdx ? undefined : true}
             className={`compare-img${i === leftIdx ? '' : ' compare-img--off'}`}
@@ -296,8 +296,8 @@ export default function ImageCompare({ images, left = 0, right = 1, caption, zoo
         <div className="compare-clip" style={{ clipPath: `inset(0 0 0 ${pct}%)` }}>
           {images.map((im, i) => (
             <img
-              key={`over-${im.src}`}
-              src={`${prefix}${im.src}`}
+              key={`over-${i}-${im.src}`}
+              src={assetUrl(im.src)}
               alt={i === rightIdx ? im.alt : ''}
               aria-hidden={i === rightIdx ? undefined : true}
               className={`compare-img${i === rightIdx ? '' : ' compare-img--off'}`}

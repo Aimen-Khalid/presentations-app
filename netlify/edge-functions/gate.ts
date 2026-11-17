@@ -8,36 +8,11 @@
 // site stays locked for everyone rather than opening up. Changing the password
 // signs everyone out; it takes effect on the next deploy.
 import type { Config, Context } from '@netlify/edge-functions';
+import { ACCESS_COOKIE, accessToken, isSignedIn, sameString, sign } from '../lib/access.ts';
 
-const COOKIE = 'deck_access';
+const COOKIE = ACCESS_COOKIE;
 const UNLOCK_PATH = '/__unlock';
 const THIRTY_DAYS = 60 * 60 * 24 * 30;
-const encoder = new TextEncoder();
-
-async function sign(secret: string, message: string): Promise<string> {
-  const key = await crypto.subtle.importKey(
-    'raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
-  );
-  const mac = await crypto.subtle.sign('HMAC', key, encoder.encode(message));
-  return [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-/** Compares without leaking, through timing, how much of a guess was right. */
-function sameString(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-function readCookie(request: Request, name: string): string {
-  const header = request.headers.get('cookie') ?? '';
-  for (const part of header.split(';')) {
-    const [key, ...rest] = part.trim().split('=');
-    if (key === name) return rest.join('=');
-  }
-  return '';
-}
 
 /** Only ever send someone back to a page on this site. */
 function safeNext(value: string | null): string {
@@ -113,7 +88,7 @@ export default async (request: Request, context: Context) => {
   }
 
   const url = new URL(request.url);
-  const token = await sign(password, 'deck-access-v1');
+  const token = await accessToken(password);
 
   if (url.pathname === UNLOCK_PATH) {
     if (request.method !== 'POST') return Response.redirect(new URL('/', url), 303);
@@ -136,7 +111,7 @@ export default async (request: Request, context: Context) => {
     });
   }
 
-  if (sameString(readCookie(request, COOKIE), token)) {
+  if (await isSignedIn(request, password)) {
     const response = await context.next();
     // Keep decks out of search results and shared caches even for signed-in visitors.
     response.headers.set('x-robots-tag', 'noindex, nofollow');

@@ -1,108 +1,53 @@
-// Writes a deck from the dashboard into the repo as a real deck file, ready to
-// commit. Local only: on the deployed site every method here answers 404, so the
-// published dashboard can save to your browser and to a file but not to the repo.
-import { promises as fs } from 'fs';
+// Saves a deck into this folder when running `npm run dev`: the deck as JSON in
+// src/app/data/decks/, and any uploaded pictures under public/. The deployed
+// site uses the Netlify function in netlify/functions/save-deck.mts instead,
+// which commits the same files to GitHub. Both check requests with the same
+// validator. Local only: in production every method here answers 404.
+import { promises as fs, existsSync } from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { NextResponse } from 'next/server';
-import type { Presentation } from '../../../types/presentation';
-import { deckToTypeScript, camelCase } from '../../../dashboard/deckFile';
-import { appDir, isLocal } from '../paths';
+import { validateSaveRequest, deckPath, deckFileContents } from '../../../editor/validate';
+import { isLocal } from '../paths';
 
 export const dynamic = 'force-dynamic';
 
-const SLUG_RULE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const GENERATED = 'dashboard-decks.ts';
+function repoRoot(): string | undefined {
+  for (const candidate of [process.cwd()]) {
+    if (existsSync(path.join(candidate, 'src/app/types/presentation.ts'))) return candidate;
+  }
+  return undefined;
+}
 
-/** Lets the dashboard know whether the save button is worth showing. */
 export async function GET() {
   if (!isLocal()) return NextResponse.json({ canWrite: false }, { status: 404 });
-  return NextResponse.json({ canWrite: !!appDir() });
+  return NextResponse.json({ canWrite: !!repoRoot() });
 }
 
 export async function POST(request: Request) {
   if (!isLocal()) return NextResponse.json({ error: 'Not available here.' }, { status: 404 });
+  const root = repoRoot();
+  if (!root) return NextResponse.json({ error: 'Start the dev server from the repo folder to save.' }, { status: 500 });
 
-  const dir = appDir();
-  if (!dir) {
-    return NextResponse.json(
-      { error: 'Could not find the app folder from the dev server. Start the server from the prototypes folder.' },
-      { status: 500 },
-    );
+  const parsed = validateSaveRequest(await request.json().catch(() => undefined));
+  if ('error' in parsed) return NextResponse.json({ error: parsed.error }, { status: 400 });
+  const { deck, previousSlug, files } = parsed;
+
+  const updatedAt = new Date().toISOString();
+  const target = path.join(root, deckPath(deck.slug));
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.writeFile(target, deckFileContents(deck, updatedAt), 'utf8');
+
+  for (const file of files) {
+    const dest = path.join(root, file.path);
+    await fs.mkdir(path.dirname(dest), { recursive: true });
+    await fs.writeFile(dest, Buffer.from(file.base64, 'base64'));
   }
 
-  let body: { deck?: Presentation };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'That request was not readable.' }, { status: 400 });
+  if (previousSlug && previousSlug !== deck.slug) {
+    await fs.rm(path.join(root, deckPath(previousSlug)), { force: true });
   }
 
-  const deck = body.deck;
-  if (!deck || typeof deck !== 'object') return NextResponse.json({ error: 'No deck was sent.' }, { status: 400 });
-  if (typeof deck.slug !== 'string' || !SLUG_RULE.test(deck.slug)) {
-    return NextResponse.json(
-      { error: 'The address needs to be lowercase letters, numbers and single hyphens only.' },
-      { status: 400 },
-    );
-  }
-  if (!Array.isArray(deck.slides) || deck.slides.length === 0) {
-    return NextResponse.json({ error: 'A deck needs at least one slide before it can be saved.' }, { status: 400 });
-  }
-
-  const dataDir = path.join(dir, 'data');
-  const target = path.join(dataDir, `${deck.slug}.ts`);
-  const registryPath = path.join(dataDir, GENERATED);
-
-  const registry = await fs.readFile(registryPath, 'utf8').catch(() => '');
-  const alreadyOurs = registry.includes(`from './${deck.slug}'`);
-
-  // A deck written by hand is never overwritten. The dashboard keeps you off this
-  // path by checking the address as you type; this is the backstop behind it.
-  const exists = await fs.access(target).then(() => true, () => false);
-  if (exists && !alreadyOurs) {
-    return NextResponse.json(
-      {
-        error: `There is already a deck file called ${deck.slug}.ts that was not written by the dashboard. Pick a different address so that deck is left alone.`,
-      },
-      { status: 409 },
-    );
-  }
-
-  await fs.writeFile(target, deckToTypeScript(deck), 'utf8');
-
-  if (!alreadyOurs) {
-    await fs.writeFile(registryPath, addToRegistry(registry, deck.slug), 'utf8');
-  }
-
-  return NextResponse.json({
-    ok: true,
-    file: path.relative(process.cwd(), target),
-    url: `/${deck.slug}`,
-    registered: !alreadyOurs,
-  });
-}
-
-/** Adds one import and one array entry to the generated registry file. */
-function addToRegistry(current: string, slug: string): string {
-  const name = camelCase(slug);
-  const header = `// Decks created through the dashboard at /dashboard.
-//
-// This file is written by the dashboard's save button and should not be edited
-// by hand: the next save overwrites it. Hand-written decks go in index.ts.
-import type { Presentation } from '../types/presentation';
-`;
-
-  const existing = [...current.matchAll(/^import \{ (\w+) \} from '\.\/([a-z0-9-]+)';$/gm)]
-    .map(m => ({ name: m[1], slug: m[2] }));
-  const all = [...existing.filter(e => e.slug !== slug), { name, slug }];
-
-  const imports = all.map(e => `import { ${e.name} } from './${e.slug}';`).join('\n');
-  const list = all.map(e => `  ${e.name},`).join('\n');
-
-  return `${header}${imports}
-
-export const dashboardDecks: Presentation[] = [
-${list}
-];
-`;
+  execFileSync(process.execPath, [path.join(root, 'scripts/gen-decks.mjs')]);
+  return NextResponse.json({ ok: true, updatedAt, url: `/${deck.slug}/` });
 }

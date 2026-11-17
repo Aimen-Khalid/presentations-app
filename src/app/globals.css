@@ -2181,3 +2181,6 @@ body:not(.theme-dark) .toc-panel { background: #fffdf8; }
   color: var(--navy);
 }
 .picker-build-link:hover { text-decoration: underline; }
+
+.picker-build-links { display: flex; gap: 18px; justify-content: center; align-items: baseline; }
+.picker-build-link--quiet { opacity: 0.65; font-weight: 500; }

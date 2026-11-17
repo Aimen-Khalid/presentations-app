@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { Direction } from '../types/presentation';
 import Reveal from './Reveal';
 import { renderText } from '../utils/renderText';
+import { assetUrl } from '../utils/assetUrl';
 
 interface Props {
   src: string;
@@ -215,7 +216,7 @@ export default function MediaSlide({ src, alt, caption, maxWidth, volume, trimEn
     );
   }
 
-  const url = `${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${src}`;
+  const url = assetUrl(src);
   const isVideo = VIDEO_EXTENSIONS.some(ext => src.toLowerCase().endsWith(ext));
   const style = maxWidth ? { maxWidth: `${maxWidth}px` } : undefined;
 
@@ -248,15 +249,14 @@ export function MediaRow({
   direction: Direction;
   slideStart: number;
 }) {
-  const prefix = process.env.NEXT_PUBLIC_ASSET_PREFIX ?? '';
   return (
     <div className="slide-media-row">
       {/* One click per clip — the second arrives under the first, which is
           already on screen, so nothing that is showing moves. */}
       {items.map((item, i) => (
-        <Reveal key={item.src} stepNum={slideStart + i} direction={direction} className="slide-media-row-item">
+        <Reveal key={`${i}-${item.src}`} stepNum={slideStart + i} direction={direction} className="slide-media-row-item">
           <figure className="slide-media-row-figure">
-            <VideoPlayer url={`${prefix}${item.src}`} alt={item.alt} volume={volume} speed={speed} />
+            <VideoPlayer url={assetUrl(item.src)} alt={item.alt} volume={volume} speed={speed} />
             {item.caption && <figcaption className="slide-image-caption">{renderText(item.caption)}</figcaption>}
           </figure>
         </Reveal>

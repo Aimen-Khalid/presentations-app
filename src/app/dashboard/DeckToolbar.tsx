@@ -90,7 +90,7 @@ export default function DeckToolbar(props: Props) {
 
         {props.canWrite && (
           <button type="button" className="dash-btn dash-btn--primary" onClick={props.onSaveToRepo}>
-            Write into the repo
+            Save and publish
           </button>
         )}
 

@@ -1,0 +1,252 @@
+/* Developer mode: the side panel, and the outlines and + buttons on the deck. */
+
+.presentation--editing { padding-right: 420px; }
+.presentation--editing .corner-controls { right: 436px; }
+.presentation--editing .section-corner-tag { right: 440px; }
+.presentation--editing .progress-bar-track { right: 420px; }
+/* Pinned files sit inline while editing, so they stay visible and editable
+   without fighting the panel for the right edge. */
+.presentation--editing .dock-rail {
+  position: static;
+  width: auto;
+  max-width: 760px;
+  margin: 0 auto 1.2rem;
+}
+.presentation--editing.presentation--dock-right,
+.presentation--editing.presentation--dock-left { padding-left: 0; padding-right: 420px; }
+.presentation--editing .content-wrap { padding-top: 64px; padding-bottom: 160px; }
+
+/* --- each element --- */
+.presentation .slide-edit {
+  display: block;
+  position: relative;
+  border-radius: 14px;
+  outline: 1px dashed transparent;
+  outline-offset: 8px;
+  cursor: pointer;
+  transition: outline-color 0.15s;
+}
+.presentation .slide-edit:hover { outline-color: rgba(250, 172, 72, 0.8); }
+.presentation .slide-edit--selected,
+.presentation .slide-edit--selected:hover { outline: 2px solid #faac48; }
+
+.slide-edit-bar {
+  position: absolute;
+  top: -20px;
+  right: -4px;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 4px;
+  font: 600 12px/1 Inter, system-ui, sans-serif;
+  color: #fff;
+  background: #002f50;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.slide-edit:hover > .slide-edit-bar,
+.slide-edit--selected > .slide-edit-bar { display: flex; }
+.slide-edit-name { padding: 4px 8px 4px 4px; opacity: 0.75; font-weight: 500; white-space: nowrap; }
+.slide-edit-bar button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 4px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.slide-edit-bar button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.slide-edit-bar button:disabled { opacity: 0.3; cursor: default; }
+.slide-edit-bar .slide-edit-delete:hover { background: #b3261e; }
+
+/* --- the + between elements --- */
+.edit-insert {
+  position: relative;
+  height: 22px;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.edit-insert::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed transparent;
+  transition: border-color 0.15s;
+}
+.edit-insert:hover::before,
+.edit-insert--active::before { border-color: #faac48; }
+.edit-insert button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  font: 600 12px/1.2 Inter, system-ui, sans-serif;
+  color: #7a4d0b;
+  background: #fff6ea;
+  border: 1px solid #faac48;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.edit-insert:hover button,
+.edit-insert--active button,
+.edit-insert button:focus-visible { opacity: 1; }
+.edit-insert--active button { background: #faac48; color: #002f50; }
+
+.edit-empty { text-align: center; padding: 120px 0; color: var(--text-muted, #555); }
+.edit-empty-add {
+  margin-top: 12px;
+  padding: 10px 18px;
+  font: 700 14px Inter, system-ui, sans-serif;
+  color: #002f50;
+  background: #faac48;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* --- the panel --- */
+.deck-editor {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  width: 420px;
+  background: var(--dash-panel);
+  border-left: 1px solid var(--dash-line);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+  cursor: default;
+}
+.deck-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--dash-line);
+}
+.deck-editor-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.deck-editor-title strong { font-size: 14px; }
+.deck-editor-state { font-size: 11px; color: var(--dash-ink-soft); }
+.deck-editor-state--dirty { color: #b26a00; font-weight: 600; }
+.deck-editor-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.deck-editor-close { padding-left: 10px; padding-right: 10px; }
+
+.deck-editor-note {
+  margin: 10px 14px 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  border-radius: 8px;
+  background: var(--dash-panel-2);
+  border: 1px solid var(--dash-line);
+}
+.deck-editor-note--ok { background: #eaf6ec; border-color: #b9dfc0; color: #1d5a2a; }
+.deck-editor-note--error { background: #fdecea; border-color: #f2b8b5; color: #8c1d18; }
+body.theme-dark .deck-editor-note--ok { background: rgba(80, 180, 100, 0.15); color: #b9e6c2; border-color: rgba(80, 180, 100, 0.35); }
+body.theme-dark .deck-editor-note--error { background: rgba(220, 80, 70, 0.15); color: #f5c2bd; border-color: rgba(220, 80, 70, 0.35); }
+.deck-editor-note a { color: inherit; font-weight: 700; }
+.deck-editor-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }
+
+.deck-editor-tabs { display: flex; gap: 4px; padding: 10px 14px 0; border-bottom: 1px solid var(--dash-line); }
+.deck-editor-tab {
+  padding: 7px 12px;
+  font: 600 12px Inter, system-ui, sans-serif;
+  color: var(--dash-ink-soft);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.deck-editor-tab--on { color: var(--dash-ink); border-bottom-color: #faac48; }
+
+.deck-editor-body { flex: 1; overflow-y: auto; }
+.deck-editor-hint { padding: 18px 16px; font-size: 13px; line-height: 1.55; color: var(--dash-ink-soft); }
+.deck-editor-hint p { margin: 0 0 10px; }
+
+.deck-editor-add { padding: 12px 14px 24px; }
+.deck-editor-where { margin: 0 0 12px; font-size: 12px; color: var(--dash-ink-soft); }
+.deck-editor-group h3 {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dash-ink-soft);
+}
+.deck-editor-types { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.deck-editor-type {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--dash-ink);
+  background: var(--dash-panel-2);
+  border: 1px solid var(--dash-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.deck-editor-type:hover { border-color: #faac48; }
+.deck-editor-type-name { font-size: 12px; font-weight: 700; }
+.deck-editor-type-blurb { font-size: 11px; line-height: 1.35; color: var(--dash-ink-soft); }
+
+.deck-editor-deck { padding: 4px 0 20px; }
+.deck-editor .dash-settings { border-bottom: 0; background: none; }
+.deck-editor .dash-settings-row { flex-direction: column; align-items: stretch; }
+.deck-editor .dash-field--inline,
+.deck-editor .dash-field--tiny,
+.deck-editor .dash-field--wide,
+.deck-editor .dash-field--slug { width: auto; flex: none; max-width: none; }
+.deck-editor-deck > .dash-help { padding: 0 16px; }
+.deck-editor-danger { padding: 8px 16px; }
+
+.dash-upload-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.dash-btn--small { font-size: 12px; padding: 4px 10px; cursor: pointer; }
+.dash-btn--busy { opacity: 0.6; pointer-events: none; }
+
+/* --- the reminder when the panel is closed --- */
+.edit-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 450;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  font: 500 13px Inter, system-ui, sans-serif;
+  color: #fff;
+  background: #002f50;
+  border-radius: 999px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
+}
+.edit-pill button {
+  padding: 6px 12px;
+  font: 700 12px Inter, system-ui, sans-serif;
+  color: #002f50;
+  background: #faac48;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.edit-pill--quiet { padding-right: 16px; background: rgba(0, 47, 80, 0.85); }
+
+.slide-broken {
+  padding: 18px 20px;
+  font: 500 14px Inter, system-ui, sans-serif;
+  color: #8c1d18;
+  background: #fdecea;
+  border: 1px dashed #f2b8b5;
+  border-radius: 12px;
+}

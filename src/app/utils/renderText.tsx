@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { assetUrl } from './assetUrl';
 
 // An inline image sized to sit in a line of text — for animated emojis exported
 // from Slack. Hides itself if the file is missing, so a deck can name an emoji
@@ -11,7 +12,7 @@ function InlineEmoji({ src, alt }: { src: string; alt: string }) {
   return (
     <img
       className="inline-emoji"
-      src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${src}`}
+      src={assetUrl(src)}
       alt={alt}
       onError={() => setFailed(true)}
     />

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { renderText } from '../utils/renderText';
+import { assetUrl } from '../utils/assetUrl';
 
 interface Props {
   first: { src: string; alt: string; caption?: string };
@@ -23,7 +24,6 @@ interface Props {
  * keeps the first image's aspect ratio via a spacer, so nothing below it jumps.
  */
 export default function ImageSwap({ first, second, swapped, firstLabel, secondLabel }: Props) {
-  const prefix = process.env.NEXT_PUBLIC_ASSET_PREFIX ?? '';
 
   // The deck's own step drives this, but a presenter usually wants to flip back
   // and forth while talking. An override wins until the step moves again, at
@@ -40,15 +40,15 @@ export default function ImageSwap({ first, second, swapped, firstLabel, secondLa
     <figure className="swap">
       <div className="swap-box">
         {/* Holds the height; invisible, and never the thing being read. */}
-        <img src={`${prefix}${first.src}`} alt="" className="swap-spacer" aria-hidden="true" />
+        <img src={assetUrl(first.src)} alt="" className="swap-spacer" aria-hidden="true" />
         <img
-          src={`${prefix}${first.src}`}
+          src={assetUrl(first.src)}
           alt={showSecond ? '' : first.alt}
           className={`swap-img${showSecond ? '' : ' swap-img--on'}`}
           aria-hidden={showSecond ? true : undefined}
         />
         <img
-          src={`${prefix}${second.src}`}
+          src={assetUrl(second.src)}
           alt={showSecond ? second.alt : ''}
           className={`swap-img${showSecond ? ' swap-img--on' : ''}`}
           aria-hidden={showSecond ? undefined : true}

@@ -1,5 +1,6 @@
 import React from 'react';
 import Reveal from './Reveal';
+import { assetUrl } from '../utils/assetUrl';
 
 interface Card {
   icon?: string;
@@ -33,7 +34,7 @@ export default function CardGrid({ cards, columns = 3, highlight, highlightNote,
           return (
             <div key={i} className={`card-grid-card${state}`}>
               {card.logo
-                ? <span className="card-grid-logo"><img src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${card.logo}`} alt="" /></span>
+                ? <span className="card-grid-logo"><img src={assetUrl(card.logo)} alt="" /></span>
                 : card.icon && <span className="card-grid-icon">{card.icon}</span>}
               <div className="card-grid-title">{card.title}</div>
               {card.desc && <div className="card-grid-desc">{card.desc}</div>}

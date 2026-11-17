@@ -17,6 +17,9 @@ const parked = path.join(root, 'src/app/_api');
 // A build that was interrupted leaves the folder parked. Put it back first.
 if (existsSync(parked) && !existsSync(api)) renameSync(parked, api);
 
+// Register the deck files first.
+spawnSync(process.execPath, [path.join(root, 'scripts/gen-decks.mjs')], { stdio: 'inherit' });
+
 let status = 1;
 if (existsSync(api)) renameSync(api, parked);
 try {

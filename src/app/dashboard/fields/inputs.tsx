@@ -1,9 +1,11 @@
 'use client';
 // One input per field kind. Every form in the dashboard is built out of these,
 // driven by the field descriptions, so no slide type has a form of its own.
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { UploadContext } from '../../editor/UploadContext';
 import type { Field } from './types';
 import { getAt, setAt } from './paths';
+import { assetUrl } from '../../utils/assetUrl';
 
 const COMMON_ICONS = ['•', '✅', '❌', '💡', '⚠️', '🎯', '🔑', '📌', '🚀', '🧩', '📊', '🔍', '⚡', '🏁', '👋', '🤖'];
 
@@ -16,6 +18,8 @@ interface Props {
 }
 
 export function FieldInput({ field, value, onChange, images }: Props) {
+  // Developer mode supplies this so picture fields can take an upload.
+  const upload = useContext(UploadContext);
   if (field.showIf && !field.showIf(value)) return null;
 
   const current = getAt(value, field.key);
@@ -120,17 +124,20 @@ export function FieldInput({ field, value, onChange, images }: Props) {
 
     case 'image': {
       const path = String(current ?? '');
-      const prefix = process.env.NEXT_PUBLIC_ASSET_PREFIX ?? '';
       const isPicture = /\.(png|jpe?g|gif|webp|svg|avif)$/i.test(path);
       return (
         <div className="dash-field">
           {label}
           <input id={id} className="dash-input" type="text" list="dash-image-list" placeholder="/images/example.png" value={path} onChange={e => set(e.target.value)} />
-          {isPicture && path.startsWith('/') && (
-            <img className="dash-thumb" src={`${prefix}${path}`} alt="" />
+          {upload && (
+            <UploadButton upload={upload} onUploaded={set} />
+          )}
+          {isPicture && (path.startsWith('/') || /^https?:/.test(path)) && (
+            <img className="dash-thumb" src={assetUrl(path)} alt="" />
           )}
           {help}
-          {images.length === 0 && <p className="dash-help">Type the path, starting with a slash. The list of files you already have only loads when the dashboard runs on your own computer.</p>}
+          {!upload && images.length === 0 && <p className="dash-help">Type the path, starting with a slash. The list of files you already have only loads when the dashboard runs on your own computer.</p>}
+          {upload && <p className="dash-help">Upload a file, or type a path in this repo (starting with a slash) or a full web address.</p>}
         </div>
       );
     }
@@ -294,4 +301,33 @@ function summarise(item: Record<string, unknown>): string {
     if (typeof v === 'string' && v.trim()) return v.length > 44 ? `${v.slice(0, 44)}…` : v;
   }
   return '';
+}
+
+function UploadButton({ upload, onUploaded }: { upload: (file: File) => Promise<string>; onUploaded: (path: string) => void }) {
+  const [state, setState] = useState<{ busy: boolean; error?: string }>({ busy: false });
+  return (
+    <div className="dash-upload-row">
+      <label className={`dash-btn dash-btn--small${state.busy ? ' dash-btn--busy' : ''}`}>
+        {state.busy ? 'Adding…' : 'Upload a file'}
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/avif,video/mp4,video/webm"
+          hidden
+          onChange={async e => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (!file) return;
+            setState({ busy: true });
+            try {
+              onUploaded(await upload(file));
+              setState({ busy: false });
+            } catch (err) {
+              setState({ busy: false, error: err instanceof Error ? err.message : 'That file could not be added.' });
+            }
+          }}
+        />
+      </label>
+      {state.error && <span className="dash-problem">{state.error}</span>}
+    </div>
+  );
 }

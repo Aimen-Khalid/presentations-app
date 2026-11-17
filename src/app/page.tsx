@@ -34,8 +34,11 @@ export default function HomePage() {
         <div className="picker-header">
           <div className="picker-logo">LabXchange · AI Team</div>
           <h1 className="picker-title">Presentations</h1>
-          <p className="picker-subtitle">Click any card to open</p>
-          <Link href="/dashboard" className="picker-build-link">Build a new one →</Link>
+          <p className="picker-subtitle">Click any card to open. Press E in a deck to edit it.</p>
+          <div className="picker-build-links">
+            <Link href="/new" className="picker-build-link">New deck →</Link>
+            <Link href="/dashboard" className="picker-build-link picker-build-link--quiet">Form builder</Link>
+          </div>
           <div className="picker-controls">
             <input
               type="search"

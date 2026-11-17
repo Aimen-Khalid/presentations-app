@@ -16,6 +16,7 @@ import VocabReveal from './VocabReveal';
 import QuoteBlock from './QuoteBlock';
 import PipelineDiagram from './PipelineDiagram';
 import { renderText } from '../utils/renderText';
+import { assetUrl } from '../utils/assetUrl';
 
 // One three-column table, rendered the same way whether it stands on its own as
 // a `comparison-table` slide or sits folded inside a `collapsible`.
@@ -414,7 +415,7 @@ export default function SlideRenderer({ slide, slideStart, step }: Props) {
         <Reveal stepNum={slideStart} direction={dir}>
           <div className="slide-image-wrap">
             <img
-              src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${slide.src}`}
+              src={assetUrl(slide.src)}
               alt={slide.alt}
               className="slide-image"
             />
@@ -438,7 +439,7 @@ export default function SlideRenderer({ slide, slideStart, step }: Props) {
               <>
                 {im.prompt && <div className="slide-image-row-prompt">{renderText(im.prompt)}</div>}
                 <img
-                  src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${im.src}`}
+                  src={assetUrl(im.src)}
                   alt={im.alt}
                   className="slide-image"
                 />
@@ -497,7 +498,7 @@ export default function SlideRenderer({ slide, slideStart, step }: Props) {
                   {part.kind === 'text'
                     ? <p className="parts-text">{renderText(part.text ?? '')}</p>
                     : <img
-                        src={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}${part.src}`}
+                        src={assetUrl(part.src)}
                         alt={part.alt ?? ''}
                         className="parts-image"
                       />}

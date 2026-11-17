@@ -6,7 +6,7 @@
   "emoji": "🏢",
   "author": "Aimen Khalid",
   "theme": "cream",
-  "updatedAt": "2026-11-17T22:22:13.000Z",
+  "updatedAt": "2026-11-17T22:32:47.000Z",
   "slides": [
     {
       "type": "intro",
@@ -71,18 +71,20 @@
       "subheading": "Real 360° sky panoramas instead of a flat colour"
     },
     {
-      "type": "image-row",
-      "maxWidth": 900,
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
       "images": [
         {
-          "src": "/yb-3d-office/road-before.jpg",
+          "src": "/yb-3d-office/road-before-wide.jpg",
           "alt": "The road outside the office before",
-          "caption": "Before"
+          "label": "Before"
         },
         {
-          "src": "/yb-3d-office/road-after.jpg",
+          "src": "/yb-3d-office/road-after-wide.jpg",
           "alt": "The road outside the office after",
-          "caption": "After"
+          "label": "After"
         }
       ]
     },
@@ -94,18 +96,20 @@
       "subheading": "The same car park, in evening light"
     },
     {
-      "type": "image-row",
-      "maxWidth": 900,
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
       "images": [
         {
-          "src": "/yb-3d-office/carpark-golden-before.jpg",
+          "src": "/yb-3d-office/carpark-golden-before-wide.jpg",
           "alt": "The car park before",
-          "caption": "Before"
+          "label": "Before"
         },
         {
-          "src": "/yb-3d-office/carpark-golden-after.jpg",
+          "src": "/yb-3d-office/carpark-golden-after-wide.jpg",
           "alt": "The car park after",
-          "caption": "After · golden hour"
+          "label": "After · golden hour"
         }
       ]
     },
@@ -117,18 +121,20 @@
       "subheading": "Photo-scanned wood on the floors and furniture"
     },
     {
-      "type": "image-row",
-      "maxWidth": 900,
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
       "images": [
         {
-          "src": "/yb-3d-office/ceo-floor-before.jpg",
+          "src": "/yb-3d-office/ceo-floor-before-wide.jpg",
           "alt": "CEO office floor before",
-          "caption": "Before"
+          "label": "Before"
         },
         {
-          "src": "/yb-3d-office/ceo-floor-after.jpg",
+          "src": "/yb-3d-office/ceo-floor-after-wide.jpg",
           "alt": "CEO office floor after",
-          "caption": "After"
+          "label": "After"
         }
       ]
     },
@@ -140,18 +146,20 @@
       "subheading": "The stair hall's wooden walls"
     },
     {
-      "type": "image-row",
-      "maxWidth": 900,
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
       "images": [
         {
-          "src": "/yb-3d-office/stair-wall-before.jpg",
+          "src": "/yb-3d-office/stair-wall-before-wide.jpg",
           "alt": "Stair hall wall panels before",
-          "caption": "Before"
+          "label": "Before"
         },
         {
-          "src": "/yb-3d-office/stair-wall-after.jpg",
+          "src": "/yb-3d-office/stair-wall-after-wide.jpg",
           "alt": "Stair hall wall panels after",
-          "caption": "After"
+          "label": "After"
         }
       ]
     },
@@ -163,18 +171,20 @@
       "subheading": "Real leaf textures on the plants"
     },
     {
-      "type": "image-row",
-      "maxWidth": 900,
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
       "images": [
         {
-          "src": "/yb-3d-office/stair-planters-before.jpg",
+          "src": "/yb-3d-office/stair-planters-before-wide.jpg",
           "alt": "Stair hall planters before",
-          "caption": "Before"
+          "label": "Before"
         },
         {
-          "src": "/yb-3d-office/stair-planters-after.jpg",
+          "src": "/yb-3d-office/stair-planters-after-wide.jpg",
           "alt": "Stair hall planters after",
-          "caption": "After"
+          "label": "After"
         }
       ]
     },

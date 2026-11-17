@@ -1,0 +1,9 @@
+# Netlify builds the plain-files version of the site and serves it from out/.
+# netlify/edge-functions/gate.ts puts a password in front of every request; the
+# password is the SITE_PASSWORD environment variable on the Netlify project.
+[build]
+  command = "npm run build:static"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

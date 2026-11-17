@@ -29,12 +29,18 @@ and `![alt](/emoji.gif)` for an inline image.
 
 ## Deploy
 
-`npm run build:static` writes the whole site to `out/` as plain files, which any
-static host can serve. The two dashboard routes that write into the repo are left
-out of that build, so the published dashboard saves to the browser and to a
-downloaded file instead.
+The site is hosted on Netlify. `netlify.toml` tells it to run
+`npm run build:static`, which writes the whole site to `out/` as plain files. The
+two dashboard routes that write into the repo are left out of that build, so the
+published dashboard saves to the browser and to a downloaded file instead.
 
-`.github/workflows/deploy.yml` runs that build and publishes it to GitHub Pages
-on every push to `main`. In the repo, set **Settings → Pages → Source** to
-**GitHub Actions** once. If the site is served from a sub-folder, set `BASE_PATH`
-(the workflow does this for you).
+### Keeping it private
+
+`netlify/edge-functions/gate.ts` puts a password page in front of every request,
+so no deck, script or picture is served until the password is entered. A visitor
+stays signed in on that browser for 30 days.
+
+The password is the `SITE_PASSWORD` environment variable on the Netlify project
+(Project configuration → Environment variables, scope **Functions**). It is not
+stored in this repo. Until it is set the site is locked for everyone. After
+changing it, trigger a new deploy; everyone is signed out and needs the new one.

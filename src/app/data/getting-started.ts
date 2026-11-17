@@ -50,7 +50,7 @@ export const gettingStarted: Presentation = {
       type: 'code-block',
       filename: 'terminal',
       code: 'npm install\nnpm run dev            # present from your own machine\nnpm run build:static   # the same site as plain files, in out/',
-      note: 'Pushing to main rebuilds and republishes the site on its own.',
+      note: 'The published site sits behind a password.',
     },
 
     { type: 'question', text: 'Does the published site need a server?' },
@@ -61,7 +61,7 @@ export const gettingStarted: Presentation = {
       eyebrow: 'That is the tour',
       title: 'Now make your own.',
       subtitle: 'Copy this file, change the slides, and add it to the list in index.ts.',
-      chips: ['One file per deck', 'One click per section', 'Push to publish'],
+      chips: ['One file per deck', 'One click per section', 'Private by default'],
     },
   ],
 };

@@ -44,9 +44,14 @@ types that suit it; do not invent facts, numbers or quotes to fill a slide.
 
 - `npm run dev` is the full app, including `src/app/api/dashboard/*`, which only
   answers outside production and writes decks into this repo.
-- `npm run build:static` is the GitHub Pages build. It parks `src/app/api` as
+- `npm run build:static` is the build Netlify runs (see `netlify.toml`). It parks `src/app/api` as
   `src/app/_api` during the build and puts it back; if a build is killed midway,
   running it again restores the folder.
+- `netlify/edge-functions/gate.ts` is the password gate in front of the whole
+  deployed site. The password is the `SITE_PASSWORD` environment variable on the
+  Netlify project and must never be written into this repo. The decks are
+  private: do not weaken or bypass the gate, and do not publish deck content
+  anywhere else.
 - `BASE_PATH` sets the sub-folder the site is served from. Any new raw `<img>`,
   `<a>` or `fetch` to a local path must prefix
   `process.env.NEXT_PUBLIC_ASSET_PREFIX`; `next/link` does it automatically.

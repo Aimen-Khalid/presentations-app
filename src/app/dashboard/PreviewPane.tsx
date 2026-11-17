@@ -58,7 +58,7 @@ export default function PreviewPane({ deck, focusIndex }: Props) {
     <div className="dash-preview">
       <div className="dash-preview-bar">
         <span className="dash-preview-label">Live deck, opened on slide {focusIndex + 1}</span>
-        <a href={`/${deck.slug}`} target="_blank" rel="noreferrer" className="dash-preview-link">
+        <a href={`${process.env.NEXT_PUBLIC_ASSET_PREFIX ?? ''}/${deck.slug}`} target="_blank" rel="noreferrer" className="dash-preview-link">
           Open full screen
         </a>
       </div>

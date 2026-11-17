@@ -1,9 +1,0 @@
-{
-  "name": "presentations",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/presentations",
-  "projectType": "application",
-  "tags": [],
-  "// targets": "to see all targets run: nx show project presentations --web",
-  "targets": {}
-}

@@ -2,9 +2,12 @@
 // here, so a new deck is registered in a single place.
 import type { Presentation } from '../types/presentation';
 import { dashboardDecks } from './dashboard-decks';
+import { gettingStarted } from './getting-started';
 
 // Written by hand, newest first. Import each deck file and add it here.
-export const handWrittenDecks: Presentation[] = [];
+export const handWrittenDecks: Presentation[] = [
+  gettingStarted,
+];
 
 // Dashboard-made decks come first, so a deck you just saved is at the top of
 // the picker instead of buried under a year of older ones.

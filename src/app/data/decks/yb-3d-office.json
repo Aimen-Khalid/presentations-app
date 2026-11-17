@@ -77,13 +77,13 @@
       "right": 0,
       "images": [
         {
-          "src": "/yb-3d-office/road-before-wide.jpg",
-          "alt": "The road outside the office before",
+          "src": "/yb-3d-office/rooftop-before-wide.jpg",
+          "alt": "The sky from the rooftop before",
           "label": "Before"
         },
         {
-          "src": "/yb-3d-office/road-after-wide.jpg",
-          "alt": "The road outside the office after",
+          "src": "/yb-3d-office/rooftop-after-wide.jpg",
+          "alt": "The sky from the rooftop after",
           "label": "After"
         }
       ]

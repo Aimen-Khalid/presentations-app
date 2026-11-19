@@ -1,0 +1,144 @@
+{
+  "slug": "the-virtual-office",
+  "tag": "Arbisoft",
+  "title": "The Virtual Office",
+  "description": "Before and after comparisons from the walkable Arbisoft Lahore office.",
+  "emoji": "🏢",
+  "author": "Aimen Khalid",
+  "theme": "cream",
+  "updatedAt": "2026-11-19T08:55:00.000Z",
+  "slides": [
+    {
+      "type": "intro",
+      "eyebrow": "Arbisoft Lahore office · 3D walkthrough",
+      "titleLine1": "The Virtual Office",
+      "titleLine2": "",
+      "subtitle": ""
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "The sky",
+      "showDivider": true,
+      "subheading": "Real 360° sky panoramas instead of a flat colour"
+    },
+    {
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
+      "images": [
+        {
+          "src": "/the-virtual-office/rooftop-before-wide.jpg",
+          "alt": "The sky from the rooftop before",
+          "label": "Before"
+        },
+        {
+          "src": "/the-virtual-office/rooftop-after-wide.jpg",
+          "alt": "The sky from the rooftop after",
+          "label": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Golden hour",
+      "showDivider": true,
+      "subheading": "The same car park, in evening light"
+    },
+    {
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
+      "images": [
+        {
+          "src": "/the-virtual-office/carpark-golden-before-wide.jpg",
+          "alt": "The car park before",
+          "label": "Before"
+        },
+        {
+          "src": "/the-virtual-office/carpark-golden-after-wide.jpg",
+          "alt": "The car park after",
+          "label": "After · golden hour"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Wood",
+      "showDivider": true,
+      "subheading": "Photo-scanned wood on the floors and furniture"
+    },
+    {
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
+      "images": [
+        {
+          "src": "/the-virtual-office/ceo-floor-before-wide.jpg",
+          "alt": "CEO office floor before",
+          "label": "Before"
+        },
+        {
+          "src": "/the-virtual-office/ceo-floor-after-wide.jpg",
+          "alt": "CEO office floor after",
+          "label": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Wall panels",
+      "showDivider": true,
+      "subheading": "The stair hall's wooden walls"
+    },
+    {
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
+      "images": [
+        {
+          "src": "/the-virtual-office/stair-wall-before-wide.jpg",
+          "alt": "Stair hall wall panels before",
+          "label": "Before"
+        },
+        {
+          "src": "/the-virtual-office/stair-wall-after-wide.jpg",
+          "alt": "Stair hall wall panels after",
+          "label": "After"
+        }
+      ]
+    },
+    {
+      "type": "section-header",
+      "tag": "Photorealism",
+      "heading": "Leaves",
+      "showDivider": true,
+      "subheading": "Real leaf textures on the plants"
+    },
+    {
+      "type": "image-compare",
+      "zoomable": true,
+      "left": 1,
+      "right": 0,
+      "images": [
+        {
+          "src": "/the-virtual-office/stair-planters-before-wide.jpg",
+          "alt": "Stair hall planters before",
+          "label": "Before"
+        },
+        {
+          "src": "/the-virtual-office/stair-planters-after-wide.jpg",
+          "alt": "Stair hall planters after",
+          "label": "After"
+        }
+      ]
+    }
+  ]
+}

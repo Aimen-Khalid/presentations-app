@@ -1,16 +1,22 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Presentation } from './types/presentation';
 import { presentations } from './data';
 
 const allAuthors = [...new Set(presentations.map(p => p.author))].sort();
 
 function cardVariant(theme?: 'cream' | 'dark') {
-  return theme === 'dark' ? 'dark' : 'light';
+  return theme === 'cream' ? 'light' : 'dark';
 }
 
 export default function HomePage() {
+  // The home page uses the dark look, the app's default.
+  useEffect(() => {
+    document.body.classList.add('theme-dark');
+    return () => { document.body.classList.remove('theme-dark'); };
+  }, []);
+
   const [query, setQuery] = useState('');
   const [authorFilter, setAuthorFilter] = useState('all');
 

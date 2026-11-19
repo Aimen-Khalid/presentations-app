@@ -50,7 +50,7 @@ function blankDeck(): Presentation {
     description: '',
     emoji: '📊',
     author: 'Aimen Khalid',
-    theme: 'cream',
+    theme: 'dark',
     slides: [newSlide('intro'), newSlide('ending')] as unknown as Presentation['slides'],
   };
 }

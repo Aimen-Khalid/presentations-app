@@ -2184,3 +2184,19 @@ body:not(.theme-dark) .toc-panel { background: #fffdf8; }
 
 .picker-build-links { display: flex; gap: 18px; justify-content: center; align-items: baseline; }
 .picker-build-link--quiet { opacity: 0.65; font-weight: 500; }
+
+/* ─── Home page, dark (the app's default look) ─── */
+body.theme-dark .picker-logo {
+  background: rgba(250,172,72,0.12); color: var(--gold); border-color: rgba(250,172,72,0.25);
+}
+body.theme-dark .picker-title { color: #ffffff; }
+body.theme-dark .picker-subtitle,
+body.theme-dark .picker-empty { color: rgba(255,255,255,0.55); }
+body.theme-dark .picker-author-name { color: rgba(255,255,255,0.7); border-bottom-color: rgba(250,172,72,0.25); }
+body.theme-dark .picker-search,
+body.theme-dark .picker-author-filter {
+  background-color: rgba(255,255,255,0.06); color: #e2e8f0; border-color: rgba(255,255,255,0.12);
+}
+body.theme-dark .picker-author-filter option { color: #15202b; }
+body.theme-dark .picker-search::placeholder { color: rgba(255,255,255,0.4); }
+body.theme-dark .picker-build-link { color: var(--gold); }

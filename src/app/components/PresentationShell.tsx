@@ -231,9 +231,9 @@ export default function PresentationShell({ presentation, startStep = 0, editing
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const [darkMode, setDarkMode] = useState(presentation.theme === 'dark');
+  const [darkMode, setDarkMode] = useState(presentation.theme !== 'cream');
   // Follow the deck's theme when it changes, which developer mode can do.
-  useEffect(() => { setDarkMode(presentation.theme === 'dark'); }, [presentation.theme]);
+  useEffect(() => { setDarkMode(presentation.theme !== 'cream'); }, [presentation.theme]);
 
   useEffect(() => {
     if (darkMode) {

@@ -40,7 +40,7 @@ fields. Read it before writing a deck rather than guessing a field name.
 - `chapter-header` is a bigger divider for grouping several sections.
 - Text fields accept `**bold**`, `*italic*`, `` `code` ``, `{{gold highlight}}`
   and `![alt](/path.gif)`.
-- `theme` is `'cream'` (default) or `'dark'`.
+- `theme` is `'dark'` (default) or `'cream'`.
 
 Use the content you are given as written. Split it into sections and pick slide
 types that suit it; do not invent facts, numbers or quotes to fill a slide.

@@ -49,7 +49,7 @@ export default function DeckSettings({ deck, onChange, slugProblem }: Props) {
 
         <label className="dash-field dash-field--inline dash-field--tiny">
           <span className="dash-label">Theme</span>
-          <select className="dash-input" value={deck.theme ?? 'cream'} onChange={e => set('theme', e.target.value)}>
+          <select className="dash-input" value={deck.theme ?? 'dark'} onChange={e => set('theme', e.target.value)}>
             <option value="cream">Cream</option>
             <option value="dark">Dark</option>
           </select>

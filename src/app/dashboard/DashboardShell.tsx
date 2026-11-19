@@ -30,7 +30,7 @@ function blankDeck(): EditorDeck {
     description: '',
     emoji: '📊',
     author: '',
-    theme: 'cream',
+    theme: 'dark',
     slides: [{ ...(specFor('intro')?.defaults ?? {}), type: 'intro' } as EditorSlide],
   };
 }
